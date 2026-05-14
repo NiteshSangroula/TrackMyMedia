@@ -9,34 +9,34 @@ import com.nitesh.trackmymedia.storage.FileManager;
 import com.nitesh.trackmymedia.storage.MediaManager;
 import com.nitesh.trackmymedia.implementations.Anime;
 import com.nitesh.trackmymedia.implementations.Book;
+import com.nitesh.trackmymedia.implementations.Movie;
 import com.nitesh.trackmymedia.implementations.Series;
 
 public class Main {
     private static final String APP_NAME = "TrackMyMedia";
     private static final String FILE_NAME = "mediaitems.ser";
 
-
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
         ProgressManager manager = new ProgressManager(new MediaManager(
-            new FileManager<List<MediaItem>>(APP_NAME, FILE_NAME)));
+                new FileManager<List<MediaItem>>(APP_NAME, FILE_NAME)));
         manager.load();
 
         System.out.println("Welcome to TrackMyMedia!");
         System.out.println("Type `menu` to see available commands.\n");
 
-        while(true) {
+        while (true) {
             System.out.print("> ");
             String command = sc.nextLine().trim().toLowerCase();
 
-            switch(command) {
+            switch (command) {
                 case "menu":
                 case "help":
                     printMenu();
                     break;
 
-                case "add": 
+                case "add":
                     handleAdd(sc, manager);
                     break;
 
@@ -46,7 +46,7 @@ public class Main {
 
                 case "delete":
                     handleDelete(sc, manager);
-                break;
+                    break;
 
                 case "show":
                     manager.showAllProgress();
@@ -75,48 +75,57 @@ public class Main {
     }
 
     public static void handleAdd(Scanner sc, ProgressManager manager) {
-        System.out.println("Add what? (book / anime / series): ");
+        System.out.println("Add what? (book / anime / series / movie): ");
         String type = sc.nextLine().trim().toLowerCase();
         String title;
 
-
         switch (type) {
             case "book":
-            System.out.println("Enter title: ");
-            title = sc.nextLine();
-            System.out.print("Current Page: ");
-            int currentPage = Integer.parseInt(sc.nextLine());
-            System.out.print("Total Page: ");
-            int totalPage = Integer.parseInt(sc.nextLine());
-            manager.addItem(new Book(title, totalPage, currentPage));
-            break;
+                System.out.println("Enter title: ");
+                title = sc.nextLine();
+                System.out.print("Current Page: ");
+                int currentPage = Integer.parseInt(sc.nextLine());
+                System.out.print("Total Page: ");
+                int totalPage = Integer.parseInt(sc.nextLine());
+                manager.addItem(new Book(title, totalPage, currentPage));
+                break;
 
             case "anime":
-            System.out.println("Enter title: ");
-            title = sc.nextLine();
-            System.out.print("Season (or 0 if none): ");
-            int aSeason = Integer.parseInt(sc.nextLine());
-            System.out.print("Current Episode: ");
-            int aCurrentEpisode = Integer.parseInt(sc.nextLine());
-            System.out.print("Total Episode: ");
-            int aTotalEpisode = Integer.parseInt(sc.nextLine());
-            manager.addItem(new Anime(title, aSeason == 0 ? null: aSeason, aTotalEpisode, aCurrentEpisode));
-            break;
+                System.out.println("Enter title: ");
+                title = sc.nextLine();
+                System.out.print("Season (or 0 if none): ");
+                int aSeason = Integer.parseInt(sc.nextLine());
+                System.out.print("Current Episode: ");
+                int aCurrentEpisode = Integer.parseInt(sc.nextLine());
+                System.out.print("Total Episode: ");
+                int aTotalEpisode = Integer.parseInt(sc.nextLine());
+                manager.addItem(new Anime(title, aSeason == 0 ? null : aSeason, aTotalEpisode, aCurrentEpisode));
+                break;
 
             case "series":
-            System.out.println("Enter title: ");
-            title = sc.nextLine();
-            System.out.print("Season (or 0 if none): ");
-            int sSeason = Integer.parseInt(sc.nextLine());
-            System.out.print("Current Episode: ");
-            int sCurrentEpisode = Integer.parseInt(sc.nextLine());
-            System.out.print("Total Episode: ");
-            int sTotalEpisode = Integer.parseInt(sc.nextLine());
-            manager.addItem(new Series(title, sSeason == 0 ? null: sSeason, sTotalEpisode , sCurrentEpisode));
-            break;
+                System.out.println("Enter title: ");
+                title = sc.nextLine();
+                System.out.print("Season (or 0 if none): ");
+                int sSeason = Integer.parseInt(sc.nextLine());
+                System.out.print("Current Episode: ");
+                int sCurrentEpisode = Integer.parseInt(sc.nextLine());
+                System.out.print("Total Episode: ");
+                int sTotalEpisode = Integer.parseInt(sc.nextLine());
+                manager.addItem(new Series(title, sSeason == 0 ? null : sSeason, sTotalEpisode, sCurrentEpisode));
+                break;
+
+            case "movie":
+                System.out.println("Enter title: ");
+                title = sc.nextLine();
+                System.out.println("Current minute: ");
+                int currentMinute = Integer.parseInt(sc.nextLine());
+                System.out.println("Total Time: ");
+                int totalMinute = Integer.parseInt(sc.nextLine());
+                manager.addItem(new Movie(title, totalMinute, currentMinute));
+                break;
 
             default:
-            System.out.println("Unsupported Media Type!");
+                System.out.println("Unsupported Media Type!");
         }
 
     }
@@ -136,11 +145,10 @@ public class Main {
         String confirm = sc.nextLine().toLowerCase();
         if (confirm.equals("y")) {
             manager.deleteItem(id);
-        } else if(confirm.equals("n")){
+        } else if (confirm.equals("n")) {
             System.out.println("Item not deleted!");
         } else {
             System.out.println("Item not found!");
         }
     }
 }
-
