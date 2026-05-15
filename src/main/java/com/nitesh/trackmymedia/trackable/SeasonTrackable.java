@@ -1,13 +1,15 @@
 package com.nitesh.trackmymedia.trackable;
 
+import com.nitesh.trackmymedia.entity.MediaType;
+
 import lombok.Setter;
 
 @Setter
 public class SeasonTrackable extends AbstractTrackable {
     private Integer season;
 
-    public SeasonTrackable(Integer season, int totalEpisode, int currentEpisode) {
-        super(totalEpisode, currentEpisode);
+    public SeasonTrackable(Integer season, int totalEpisode, int currentEpisode, MediaType type) {
+        super(totalEpisode, currentEpisode, type);
         this.season = season;
     }
 
